@@ -17,6 +17,27 @@ FirstPR AI helps new contributors understand GitHub issues, explore unfamiliar c
 - **Local mode:** a Gradio interface powered by Ollama. Prompts are sent to the Ollama server configured on your computer; no cloud AI key is needed.
 - **Hosted mode:** a browser interface served by Vercel with a serverless API that calls Groq. Prompts are sent to the configured cloud provider.
 
+## Architecture
+
+Both interfaces load the same five Markdown skill guides through `skill_registry.py`. The selected skill is combined with user-provided issue context before the request is sent to the selected model provider.
+
+```mermaid
+flowchart TD
+    A[Contributor issue/context] --> B{Choose interface}
+    B --> C[Local Gradio app]
+    B --> D[Hosted web interface]
+    C --> E[Shared skill_registry.py]
+    D --> E
+    E --> F[Selected skill instructions]
+    F --> G[Local Ollama]
+    F --> H[Vercel API]
+    H --> I[Groq API]
+    G --> J[Analysis and guidance]
+    I --> J
+    J --> K[Human verifies files, commands and tests]
+```
+
+
 ## 🧰 Agent skills
 
 | Skill | What it helps you do |
